@@ -1,5 +1,5 @@
 name: jose
-version: 0.2.1
+version: 0.2.2
 description: |
   JOSE (RFC 7515-7519) implementation in pure Crystal: JSON Web
   Signature, JSON Web Encryption, JSON Web Key.
@@ -15,4 +15,4 @@ crystal: ">= 1.19.0"
 development_dependencies:
   ameba:
     github: crystal-ameba/ameba
-    version: "~> 1.6"
+    version: "~> 1.7"

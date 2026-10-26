@@ -12,7 +12,7 @@ jobs:
 
     strategy:
       matrix:
-        crystal: ["1.19.0", "1.19.1"]
+        crystal: ["1.21.1"]
 
     steps:
       - uses: actions/checkout@v4
@@ -34,5 +34,6 @@ jobs:
         # ameba 1.6 fournissait un `postinstall` qui compilait `bin/ameba` dans
         # le projet consommateur ; la 1.7 l'a supprimé, comme son TODO
         # l'annonçait. On l'invoque depuis ses sources, ce qui fonctionne
-        # quelle que soit la version résolue — shard.lock épingle encore 1.6.4.
+        # quelle que soit la version résolue — shard.lock épingle 1.7.0
+        # (ameba 1.6.4 ne compile pas sous Crystal ≥ 1.21).
         run: crystal run lib/ameba/bin/ameba.cr -- src spec

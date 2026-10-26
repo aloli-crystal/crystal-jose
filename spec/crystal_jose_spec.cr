@@ -1,8 +1,10 @@
 require "./spec_helper"
+require "yaml"
 
 describe Jose do
   it "exposes a version" do
-    Jose::VERSION.should eq("0.2.0")
+    yml = YAML.parse(File.read(File.join(__DIR__, "..", "shard.yml")))
+    Jose::VERSION.should eq(yml["version"].as_s)
   end
 end
 
