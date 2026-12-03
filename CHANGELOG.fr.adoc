@@ -3,6 +3,19 @@
 :toc-title: Versions
 :toclevels: 2
 
+== Non publié
+
+=== Modifié
+
+* Les liaisons `LibCrypto` supplémentaires coexistent désormais avec les
+  autres shards qui lient les mêmes symboles OpenSSL. Les handles opaques
+  (`Bignum`, `BignumCtx`, `EcGroup`, `EcPoint`, `EvpPKey`, `EvpPkeyCtx`) sont
+  des `alias … = Void*` et non plus des typedefs distincts `type … = Void*` :
+  une liaison écrite avec `Void*` a donc la même signature que la nôtre.
+  Chaque alias, fun et constante n'est en outre déclaré que si rien de chargé
+  auparavant ne le déclare déjà (voir
+  https://github.com/crystal-lang/crystal/issues/13472[crystal#13472]).
+
 == v0.2.0 — 2026-09-19
 
 === Ajouté
