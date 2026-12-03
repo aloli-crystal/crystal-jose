@@ -3,6 +3,18 @@
 :toc-title: Versions
 :toclevels: 2
 
+== Unreleased
+
+=== Changed
+
+* The extra `LibCrypto` bindings now coexist with other shards that bind the
+  same OpenSSL symbols. Opaque handles (`Bignum`, `BignumCtx`, `EcGroup`,
+  `EcPoint`, `EvpPKey`, `EvpPkeyCtx`) are `alias … = Void*` instead of
+  distinct `type … = Void*` typedefs, so a binding written with `Void*` has
+  the same signature as ours. Every alias, fun and constant is also declared
+  only when nothing loaded earlier declares it (see
+  https://github.com/crystal-lang/crystal/issues/13472[crystal#13472]).
+
 == v0.2.0 — 2026-09-19
 
 === Added
